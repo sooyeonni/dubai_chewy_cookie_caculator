@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>두바이 쫀득 쿠키 비율 계산기</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <img src="header-image.png" alt="두바이 쫀득 쿠키 비율 계산기 - Dubai Jjonddeuk Cookie Ratio Calculator"
+                class="header-image">
+        </header>
+
+        <div class="card step-section">
+            <div class="step-header">
+                <span class="step-number">1</span>
+                <h2>쿠키 스타일 선택</h2>
+            </div>
+            <div class="style-selector">
+                <label class="style-option">
+                    <input type="radio" name="style" value="moist" checked>
+                    <div class="style-card">
+                        <span class="emoji">🍪</span>
+                        <h3>촉촉 (Moist)</h3>
+                    </div>
+                </label>
+                <label class="style-option">
+                    <input type="radio" name="style" value="dense">
+                    <div class="style-card">
+                        <span class="emoji">🧱</span>
+                        <h3>꾸덕 (Dense)</h3>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <div class="card step-section">
+            <div class="step-header">
+                <span class="step-number">2</span>
+                <h2>보유 중인 재료 선택</h2>
+            </div>
+            <div class="ingredients-selector" id="mainIngredientsList">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+
+        <div class="card step-section" id="step3">
+            <div class="step-header">
+                <span class="step-number">3</span>
+                <h2>보유 그램(g) 입력</h2>
+            </div>
+            <div id="gramInputs" class="inputs-grid">
+                <p class="helper-text">위에서 재료를 먼저 선택해주세요.</p>
+            </div>
+        </div>
+
+        <div class="card results-section hidden" id="results">
+            <div class="results-header">
+                <h2>결과 (Results)</h2>
+                <div class="badge">기준 12–14개 레시피 / 계산은 13개 기준</div>
+            </div>
+
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <span class="label">만들 수 있는 쿠키</span>
+                    <strong class="value" id="cookieCount">0개</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="label">배치 스케일</span>
+                    <strong class="value" id="batchScale">0.00x</strong>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>재료 (Ingredient)</th>
+                            <th>필요 (Required)</th>
+                            <th>보유 (Have)</th>
+                            <th>남음 (Rem.)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <!-- Injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="shortageMsg" class="error-message hidden">재료가 부족해요. g를 늘리거나 다른 버전을 선택해보세요.</p>
+
+            <div class="actions">
+                <button id="btnReset" class="btn secondary">초기화 (Reset)</button>
+                <button id="btnCopy" class="btn primary">결과 복사 (Copy)</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
